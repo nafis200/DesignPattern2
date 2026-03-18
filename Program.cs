@@ -1,75 +1,56 @@
 ﻿using System;
+using System.Xml.Linq;
 
-public interface ICoffee
+
+public interface IDataProcessor
 {
-    string GetDescription();
-    Double GetCost();
+    void ProcessData(string data);
 }
 
-public class SimpleCoffee : ICoffee
+public class JsonDataProcess : IDataProcessor
 {
-    public string GetDescription()
+    public void ProcessData(string jsonData)
     {
-        return "simple coffee";
-    }
-
-    public Double GetCost()
-    {
-        return 100;
+        Console.WriteLine("Processing JSON Data:");
+        Console.WriteLine(jsonData);
     }
 }
 
-public abstract class CoffeeDecorator : ICoffee
+public class XmlDataProvider
 {
-    public ICoffee decetorCoffee;
+    public string GetXmlData()
+    {
+        XDocument xmlDoc = new XDocument(
+            new XElement("user",
+                new XElement("name", "Nafis"),
+                new XElement("age", "25")
+            )
+        );
 
-    public CoffeeDecorator(ICoffee decetorCoffee)
-    {
-        this.decetorCoffee = decetorCoffee;
-    }
-    public virtual string GetDescription()
-    {
-        return decetorCoffee.GetDescription();
-    }
-
-    public virtual Double GetCost()
-    {
-        return decetorCoffee.GetCost();
+        return xmlDoc.ToString();
     }
 }
 
-public class MilkDectretor : CoffeeDecorator
+public class XmlToJsonAdapter : IDataProcessor
 {
-    public MilkDectretor(ICoffee coffee) : base(coffee)
-    {
+    private readonly XmlDataProvider xmlDataProvider;
 
-    }
-    public override string GetDescription()
+    public XmlToJsonAdapter(XmlDataProvider xmlDataProvider)
     {
-        return decetorCoffee.GetDescription() + "Milk";
+        this.xmlDataProvider = xmlDataProvider;
     }
 
-    public override double GetCost()
+    public void ProcessData(string data)
     {
-        return decetorCoffee.GetCost() * 100;
-    }
-}
+        string xmlData = xmlDataProvider.GetXmlData();
+        XDocument xmlDoc = XDocument.Parse(xmlData);
 
+        // string jsonData = JsonConvert.SerializeXNode(xmlDoc);
 
-public class SugarDectretor : CoffeeDecorator
-{
-    public SugarDectretor(ICoffee coffee) : base(coffee)
-    {
+        string jsonData = "";
 
-    }
-    public override string GetDescription()
-    {
-        return decetorCoffee.GetDescription() + "Sugar";
-    }
-
-    public override double GetCost()
-    {
-        return decetorCoffee.GetCost() * 50;
+        Console.WriteLine("Converted JSON:");
+        Console.WriteLine(jsonData);
     }
 }
 
@@ -77,16 +58,8 @@ class Program
 {
     static void Main(string[] args)
     {
-        ICoffee coffee = new SimpleCoffee();
-
-        Console.WriteLine($"{coffee.GetDescription()} - {coffee.GetCost()}");
-
-        coffee = new MilkDectretor(coffee);
-
-        Console.WriteLine($"{coffee.GetDescription()} - {coffee.GetCost()}");
-
-        coffee = new SugarDectretor(coffee);
-
-        Console.WriteLine($"{coffee.GetDescription()} - {coffee.GetCost()}");
+        XmlDataProvider xmlProvider = new XmlDataProvider();
+        IDataProcessor adapter = new XmlToJsonAdapter(xmlProvider);
+        adapter.ProcessData("");
     }
 }
