@@ -6,7 +6,7 @@ public interface ICoffee
     Double GetCost();
 }
 
-public class SimpleCoffee: ICoffee
+public class SimpleCoffee : ICoffee
 {
     public string GetDescription()
     {
@@ -27,7 +27,7 @@ public abstract class CoffeeDecorator : ICoffee
     {
         this.decetorCoffee = decetorCoffee;
     }
-     public virtual string GetDescription()
+    public virtual string GetDescription()
     {
         return decetorCoffee.GetDescription();
     }
@@ -40,10 +40,10 @@ public abstract class CoffeeDecorator : ICoffee
 
 public class MilkDectretor : CoffeeDecorator
 {
-   public MilkDectretor(ICoffee coffee):base(coffee)
+    public MilkDectretor(ICoffee coffee) : base(coffee)
     {
-        
-    }   
+
+    }
     public override string GetDescription()
     {
         return decetorCoffee.GetDescription() + "Milk";
@@ -58,10 +58,10 @@ public class MilkDectretor : CoffeeDecorator
 
 public class SugarDectretor : CoffeeDecorator
 {
-   public SugarDectretor(ICoffee coffee):base(coffee)
+    public SugarDectretor(ICoffee coffee) : base(coffee)
     {
-        
-    }   
+
+    }
     public override string GetDescription()
     {
         return decetorCoffee.GetDescription() + "Sugar";
