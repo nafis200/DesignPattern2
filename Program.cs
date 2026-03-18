@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Xml.Linq;
-
+using Newtonsoft.Json;
 
 public interface IDataProcessor
 {
@@ -45,9 +45,7 @@ public class XmlToJsonAdapter : IDataProcessor
         string xmlData = xmlDataProvider.GetXmlData();
         XDocument xmlDoc = XDocument.Parse(xmlData);
 
-        // string jsonData = JsonConvert.SerializeXNode(xmlDoc);
-
-        string jsonData = "";
+        string jsonData = JsonConvert.SerializeXNode(xmlDoc);
 
         Console.WriteLine("Converted JSON:");
         Console.WriteLine(jsonData);

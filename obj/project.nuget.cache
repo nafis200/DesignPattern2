@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "+HDPRLJTcvY=",
+  "dgSpecHash": "RU2XQGwUfk0=",
   "success": true,
   "projectFilePath": "/media/nafis-ahamed/OS/CPS/designPattern2/designpattern2/designpattern2.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "/home/nafis-ahamed/.nuget/packages/newtonsoft.json/13.0.4/newtonsoft.json.13.0.4.nupkg.sha512"
+  ],
   "logs": []
 }

@@ -13,3 +13,6 @@
 /media/nafis-ahamed/OS/CPS/designPattern2/designpattern2/obj/Debug/net8.0/designpattern2.pdb
 /media/nafis-ahamed/OS/CPS/designPattern2/designpattern2/obj/Debug/net8.0/designpattern2.genruntimeconfig.cache
 /media/nafis-ahamed/OS/CPS/designPattern2/designpattern2/obj/Debug/net8.0/ref/designpattern2.dll
+/media/nafis-ahamed/OS/CPS/designPattern2/designpattern2/bin/Debug/net8.0/Newtonsoft.Json.dll
+/media/nafis-ahamed/OS/CPS/designPattern2/designpattern2/obj/Debug/net8.0/designpattern2.csproj.AssemblyReference.cache
+/media/nafis-ahamed/OS/CPS/designPattern2/designpattern2/obj/Debug/net8.0/designpa.EBAD118E.Up2Date
